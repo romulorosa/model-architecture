@@ -86,6 +86,8 @@ const ModelTradeoffGraph = () => {
     'Gemini Pro': true,
     'Llama 3 70B': true,
     'Llama 3 8B': true,
+    'DeepSeek-V3': true,
+    'DeepSeek-V2': true,
   });
   
   // Reference models
@@ -99,6 +101,8 @@ const ModelTradeoffGraph = () => {
     { name: 'Gemini Pro', layers: 45, width: 8192, color: '#f472b6', company: 'Google' },
     { name: 'Llama 3 70B', layers: 60, width: 10240, color: '#06b6d4', company: 'Meta' },
     { name: 'Llama 3 8B', layers: 35, width: 5120, color: '#22d3ee', company: 'Meta' },
+    { name: 'DeepSeek-V3', layers: 61, width: 7168, color: '#a855f7', company: 'DeepSeek' },
+    { name: 'DeepSeek-V2', layers: 60, width: 5120, color: '#c084fc', company: 'DeepSeek' },
   ];
   
   const calculateModelPosition = (l, w) => {
@@ -428,7 +432,7 @@ const ModelTradeoffGraph = () => {
             <h3 className="font-semibold text-lg mb-4">Visible Models</h3>
             
             {/* Group by company */}
-            {['Anthropic', 'OpenAI', 'Google', 'Meta'].map(company => {
+            {['Anthropic', 'OpenAI', 'Google', 'Meta', 'DeepSeek'].map(company => {
               const companyModels = referenceModels.filter(m => m.company === company);
               const allVisible = companyModels.every(m => visibleModels[m.name]);
               const someVisible = companyModels.some(m => visibleModels[m.name]);
@@ -546,7 +550,7 @@ const ModelTradeoffGraph = () => {
               <li>General architectural patterns typical for models of similar capabilities</li>
             </ul>
             <p className="text-xs text-amber-800 leading-relaxed mt-2">
-              <strong>Model creators (Anthropic, OpenAI, Google, Meta) typically do not disclose exact architectural details</strong> 
+              <strong>Model creators (Anthropic, OpenAI, Google, Meta, DeepSeek) typically do not disclose exact architectural details</strong> 
               such as precise layer counts or hidden dimensions for their production models. The values used here are 
               illustrative and should NOT be considered authoritative specifications. The relative positioning of models 
               demonstrates general tradeoff principles rather than exact technical measurements.
